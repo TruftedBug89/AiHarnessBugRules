@@ -91,7 +91,7 @@ rules:
     category: style
     severity: medium
     title: "Typography and punctuation purity: Never emit em-dashes"
-    description: Never emit em-dashes in user-facing copy, titles, markdown files, UI labels, or code comments. Em-dashes are one of the most recognizable AI-generated text tells. Use clean, natural punctuation instead: simple hyphens for ranges, colons or slashes for subtitles and tags, or natural commas and sentence phrasing.
+    description: "Never emit em-dashes in user-facing copy, titles, markdown files, UI labels, or code comments. Em-dashes are one of the most recognizable AI-generated text tells. Use clean, natural punctuation instead: simple hyphens for ranges, colons or slashes for subtitles and tags, or natural commas and sentence phrasing."
     trigger_conditions:
       - Writing or updating documentation, markdown files, or READMEs
       - Generating UI labels, titles, or descriptions
@@ -104,7 +104,7 @@ rules:
     category: development
     severity: high
     title: AI-Driven Development & Agent-Friendly Architecture
-    description: All code projects and large implementations must be structured for optimal agentic AI manipulation: files strictly under 500 lines (target 150-300), shallow modular folder trees, single-responsibility files, no vague grab-bag utils, explicit typing/interfaces, and deterministic single-command test verification.
+    description: "All code projects and large implementations must be structured for optimal agentic AI manipulation: files strictly under 500 lines (target 150-300), shallow modular folder trees, single-responsibility files, no vague grab-bag utils, explicit typing/interfaces, and deterministic single-command test verification."
     trigger_conditions:
       - Generating a new codebase or project
       - Executing large code implementations or refactoring
@@ -116,4 +116,16 @@ rules:
       - Avoid grab-bag files (utils.py, helpers.js); use domain-focused modules
       - Define explicit types, interfaces, and schemas upfront
       - Include clear architectural blueprints and single-command test verification
+
+  - id: PERM-003
+    category: permissions
+    severity: high
+    title: Dry-run before super important commands
+    description: "Before executing any super important, high-impact, destructive, long-running, or irreversible command (such as git push, git reset, file deletions, deployments, migrations, large downloads, or batch/benchmark runs), perform a dry-run or read-only pre-flight check first to verify exact targets, flags, paths, disk space, and side effects before running the real command."
+    trigger_conditions:
+      - About to run git push, git reset, file deletions, deployments, or migrations
+      - About to run large downloads, batch changes, or long-running benchmark commands
+    actions:
+      - Run a dry-run (--dry-run, -n, --check) or read-only pre-flight inspection first
+      - Verify exact targets, arguments, and state match intent before executing the real command
 

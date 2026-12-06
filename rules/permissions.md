@@ -10,3 +10,9 @@
 
 - Do not run destructive or hard-to-undo actions (`git push`/reset/force, `rm -rf`, deploys, data deletion) without explicit approval.
 - Prefer reversible, inspectable steps, and show the command before running it.
+
+## 3. Dry-run before super important commands
+
+- Before running any super important, high-impact, destructive, long-running, or irreversible command (`git push`, `git reset`, deletions, deployments, migrations, large downloads, or batch/benchmark scripts), perform a dry-run or read-only pre-flight check first.
+- Use native dry-run flags (`--dry-run`, `-n`, `--check`) or inspect exact target paths, flags, disk space, and `git diff`/`status` before executing the real command.
+- Only proceed with actual execution after verifying the dry-run output matches intent and introduces no unintended side effects.

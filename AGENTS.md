@@ -37,3 +37,7 @@ These rules are non-negotiable. Apply them to all actions you take on the user's
 - **Contracts upfront**: Declare explicit types, interfaces, schemas, and architecture blueprints (`ARCHITECTURE.md`).
 - **Deterministic verification**: Maintain single-command test suites (`pytest`, `npm test`) for fast agent self-correction.
 
+## 9. Dry-run before super important commands (MANDATORY)
+- Before running any super important, high-impact, destructive, long-running, or irreversible command (`git push`, deletions, deployments, migrations, large downloads, or batch/benchmark runs), run a dry-run (`--dry-run`, `-n`, `--check`) or read-only pre-flight check first.
+- Verify exact targets, flags, paths, and expected effects before executing the real command.
+

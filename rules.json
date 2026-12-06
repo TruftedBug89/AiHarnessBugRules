@@ -144,6 +144,21 @@
         "Define explicit types, interfaces, and schemas upfront",
         "Include clear architectural blueprints and single-command test verification"
       ]
+    },
+    {
+      "id": "PERM-003",
+      "category": "permissions",
+      "severity": "high",
+      "title": "Dry-run before super important commands",
+      "description": "Before executing any super important, high-impact, destructive, long-running, or irreversible command (such as git push, git reset, file deletions, deployments, migrations, large downloads, or batch/benchmark runs), perform a dry-run or read-only pre-flight check first to verify exact targets, flags, paths, disk space, and side effects before running the real command.",
+      "trigger_conditions": [
+        "About to run git push, git reset, file deletions, deployments, or migrations",
+        "About to run large downloads, batch changes, or long-running benchmark commands"
+      ],
+      "actions": [
+        "Run a dry-run (--dry-run, -n, --check) or read-only pre-flight inspection first",
+        "Verify exact targets, arguments, and state match intent before executing the real command"
+      ]
     }
   ]
 }

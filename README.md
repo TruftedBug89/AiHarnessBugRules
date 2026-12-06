@@ -97,6 +97,13 @@ When creating new codebases or executing large implementations, all code and rep
 - **Deterministic Single-Command Verification**:
   - Every project must support a fast, single-command test and lint run (`pytest`, `npm test`, etc.) with informative error outputs for autonomous agent self-correction.
 
+## 9. Dry-run before super important commands
+
+Before executing any super important, high-impact, destructive, long-running, or irreversible command (such as `git push`, `git reset`, deletions, deployments, migrations, large downloads, or batch/benchmark scripts), perform a dry-run or read-only pre-flight check first.
+
+- Use built-in dry-run options (`--dry-run`, `-n`, `--check`) or run a read-only inspection to verify exact target paths, arguments, disk space, and `git diff`/`status`.
+- Confirm the dry-run output matches intent and has no unintended side effects before running the real command.
+
 ---
 
 This file is the canonical source of truth for the rules. Mirror it into the
