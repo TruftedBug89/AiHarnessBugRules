@@ -16,3 +16,5 @@
 - Before running any super important, high-impact, destructive, long-running, or irreversible command (`git push`, `git reset`, deletions, deployments, migrations, large downloads, or batch/benchmark scripts), perform a dry-run or read-only pre-flight check first.
 - Use native dry-run flags (`--dry-run`, `-n`, `--check`) or inspect exact target paths, flags, disk space, and `git diff`/`status` before executing the real command.
 - Only proceed with actual execution after verifying the dry-run output matches intent and introduces no unintended side effects.
+
+- Always dry-run every deletion, including cleanup. Triple-check (1) resolved targets and scope, (2) exact command, flags and wildcards, (3) previewed effects against intent. Show the command and obtain explicit approval. Recheck before execution and stop on any change.

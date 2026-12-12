@@ -40,3 +40,6 @@ These rules are non-negotiable. Apply them to all actions you take on the user's
 - Before executing any super important, high-impact, destructive, long-running, or irreversible command (`git push`, deletions, deployments, migrations, large downloads, or batch/benchmark runs), run a dry-run (`--dry-run`, `-n`, `--check`) or read-only pre-flight check first.
 - Verify exact targets, flags, paths, and expected effects before executing the real command.
 
+- Always dry-run every deletion, including cleanup. Triple-check (1) resolved targets and scope, (2) exact command, flags and wildcards, (3) previewed effects against intent. Show the command and obtain explicit approval. Recheck before execution and stop on any change.
+
+Read the live AiHarnessBugRules/AGENTS.md for workstation constraints and tools.

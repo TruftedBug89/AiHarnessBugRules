@@ -14,3 +14,6 @@ A modular, production-grade rules repository for AI harnesses and agents.
 
 See `llms-full.txt` for detailed rules.
 
+- Always dry-run every deletion, including cleanup. Triple-check (1) resolved targets and scope, (2) exact command, flags and wildcards, (3) previewed effects against intent. Show the command and obtain explicit approval. Recheck before execution and stop on any change.
+
+Read the live AiHarnessBugRules/AGENTS.md for workstation constraints and tools.

@@ -1,9 +1,9 @@
 # AiHarnessBugRules
 
+Start with [AGENTS.md](AGENTS.md) on every task. See [the tool guide](ARCHITECTURE.md) for setup, update behavior and verification.
+
 Rules every AI harness (agent) must follow. These are non-negotiable constraints
-for any agent operating on this system. Apply them to agent memory (Hermes
-`MEMORY.md`, `AGENTS.md`, `CLAUDE.md`, system prompts) and follow them in every
-session. When in doubt, follow the stricter reading.
+for any agent operating on this system. Point harnesses to the live entry point and follow it in every session. When in doubt, follow the stricter reading.
 
 ---
 
@@ -104,8 +104,6 @@ Before executing any super important, high-impact, destructive, long-running, or
 - Use built-in dry-run options (`--dry-run`, `-n`, `--check`) or run a read-only inspection to verify exact target paths, arguments, disk space, and `git diff`/`status`.
 - Confirm the dry-run output matches intent and has no unintended side effects before running the real command.
 
----
+- Always dry-run every deletion, including cleanup. Triple-check (1) resolved targets and scope, (2) exact command, flags and wildcards, (3) previewed effects against intent. Show the command and obtain explicit approval. Recheck before execution and stop on any change.
 
-This file is the canonical source of truth for the rules. Mirror it into the
-memory of each harness (Hermes `MEMORY.md`, etc.) and re-apply whenever it changes.
-
+Read the live AiHarnessBugRules/AGENTS.md for workstation constraints and tools.
