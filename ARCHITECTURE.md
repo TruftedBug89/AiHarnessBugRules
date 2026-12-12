@@ -1,19 +1,6 @@
-# Live rules and local checks
+# Local checks
 
-Start with AGENTS.md. The Documents entry point tells participating agents to check the trusted origin once per task, then read the live file. Local edits take effect on the next read. An agent must load the parent instructions and be able to run commands. There is no scheduled service. For a harness that ignores parent files, configure it to read the same entry point.
-
-## Startup
-
-From this checkout in PowerShell, use the existing virtual environment or another trusted Python 3.11+ interpreter. The tools use only the standard library.
-
-```powershell
-.\.venv\Scripts\python.exe -IB tools/refresh.py
-.\.venv\Scripts\python.exe -IB tools/refresh.py --apply
-```
-
-The first command compares HEAD with origin/main without fetching. The second checks again, previews a fetch, fetches main and checks ancestry, file modes, the proposed checkout and local state before a fast-forward. Only use this with a trusted origin and checkout. Upstream changes can include executable Python source and agent instructions. Git may transfer objects even when the checkout stays unchanged. Use check-only if a large transfer is possible.
-
-Exit 0 means current or updated. Other results require review. Local commits must reach origin/main before later remote commits can fast-forward them. No automatic push, stash, reset, deletion, rename or conflict resolution. If offline, use the local rules and disclose the failed check.
+Documents/AGENTS.md points directly to the repository AGENTS.md. The optional preflight tool uses only the Python standard library.
 
 ## Local preflight
 
@@ -34,4 +21,4 @@ Run from the root with Python containing pytest, PyYAML and jsonschema. On this 
 & "$HOME/AppData/Local/Programs/Python/Python312/python.exe" -B -m pytest -q -p no:cacheprovider
 ```
 
-Tests validate the four JSON/YAML copies against the schema and each other, exercise redaction and use temporary local Git repositories for updates. Maintain AGENTS.md first, then mirror rule changes in the domain files, harness summaries and machine-readable copies.
+Tests validate the four JSON/YAML copies against the schema and each other and exercise redaction. Maintain AGENTS.md first, then mirror rule changes in the domain files, harness summaries and machine-readable copies.

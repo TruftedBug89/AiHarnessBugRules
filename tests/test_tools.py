@@ -1,5 +1,4 @@
 from pathlib import Path
-import subprocess
 import sys
 from unittest.mock import patch
 
@@ -7,7 +6,6 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import preflight
-import refresh
 
 
 def test_redaction(tmp_path, capsys):
@@ -36,40 +34,3 @@ def test_limits(tmp_path):
     assert preflight.main(["scan", str(sample)]) == 0
     with patch.object(Path, "open", side_effect=AssertionError):
         assert preflight.inspect(tmp_path)["source"] == 1
-
-
-def test_refresh_local_only(tmp_path, monkeypatch):
-    source, client = tmp_path / "source", tmp_path / "client"
-
-    def run(folder, *args):
-        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
-                        "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false",
-                        *args], cwd=folder, check=True, capture_output=True)
-
-    def publish(name, content):
-        (source / name).write_text(content)
-        run(source, "add", name)
-        run(source, "commit", "-m", "fixture")
-
-    run(tmp_path, "init", "-b", "main", "source")
-    publish("guide.md", "one")
-    run(tmp_path, "clone", "source", "client")
-    monkeypatch.setattr(refresh, "ROOT", client)
-    assert refresh.refresh(False) == "current"
-    publish("guide.md", "two")
-    assert refresh.refresh(False) == "different"
-    assert (client / "guide.md").read_text() == "one"
-    assert refresh.refresh(True) == "updated"
-    assert (client / "guide.md").read_text() == "two"
-    run(source, "mv", "guide.md", "new.md")
-    run(source, "commit", "-m", "rename fixture")
-    assert refresh.refresh(True) == "review-changes"
-    (client / "guide.md").write_text("local")
-    assert refresh.refresh(True) == "local-edits"
-    assert (client / "guide.md").read_text() == "local"
-
-
-def test_failure_redacted(capsys):
-    with patch.object(refresh, "git", side_effect=OSError("private detail")):
-        assert refresh.main([]) == 1
-        assert capsys.readouterr().out == "check-failed\n"

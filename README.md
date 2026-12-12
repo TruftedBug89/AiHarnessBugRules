@@ -1,6 +1,6 @@
 # AiHarnessBugRules
 
-Start with [AGENTS.md](AGENTS.md) on every task. See [the tool guide](ARCHITECTURE.md) for setup, update behavior and verification.
+Start with [AGENTS.md](AGENTS.md). See [the tool guide](ARCHITECTURE.md) for local checks and verification.
 
 Rules every AI harness (agent) must follow. These are non-negotiable constraints
 for any agent operating on this system. Point harnesses to the live entry point and follow it in every session. When in doubt, follow the stricter reading.

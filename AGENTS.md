@@ -47,4 +47,3 @@ These rules are non-negotiable. Apply them to all actions you take on the user's
 - Never run untrusted binaries on the host without explicit permission. Never download flagged loaders. Keep loose files out of Documents. Pass all core constraints to delegates.
 - Apply [workstation rules](rules/workstation.md) for host software, delegation, benchmarks, research and workspace layout. Read the relevant section before acting. Use maximum reasoning where supported.
 - From the repo root use `.venv/Scripts/python.exe -IB tools/preflight.py inspect DIR` for counts or `scan FILE ...` for redacted checks of known ordinary source files only. Use absolute targets outside the repo. Never pass credentials, private records or AI data. Treat skips and findings as unresolved.
-- `.venv/Scripts/python.exe -IB tools/refresh.py` checks origin/main. See ARCHITECTURE.md for startup sync and test commands.
