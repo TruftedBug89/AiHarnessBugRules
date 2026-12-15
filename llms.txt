@@ -9,7 +9,7 @@ A modular, production-grade rules repository for AI harnesses and agents.
 3. **System Changes & Tool Hygiene**: Ask before substantial downloads or system changes. Clean up one-off tools after finishing.
 4. **Privacy**: Never inspect or access conversations with other AIs.
 5. **Style**: Never emit em-dashes in user copy or comments.
-6. **Development**: AI-Driven Development: files < 500 lines, modular agent-friendly architecture.
+6. **Development**: AI-Driven Development: files < 500 lines, modular agent-friendly architecture. Benchmark-First Optimization: baseline test and benchmark before edits, rerun identical checks after every implementation, and keep workflows token-efficient.
 
 
 See `llms-full.txt` for detailed rules.

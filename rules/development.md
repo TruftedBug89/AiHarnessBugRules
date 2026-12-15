@@ -6,7 +6,7 @@ All code projects generated or modified during large implementations must be str
 
 ### A. File Size Hard Ceiling (< 500 Lines)
 - **Hard Limit**: Source code files must never exceed **500 lines of code**.
-- **Target Sweet Spot**: Aim for **150–300 lines** per file.
+- **Target Sweet Spot**: Aim for **150-300 lines** per file.
 - **Proactive Decomposition**: If a file approaches 400 lines, it must be refactored and split into cohesive sub-modules before adding new functionality.
 - **Why**: Large files exhaust model context budgets, trigger truncation in agent file-viewing tools, dramatically increase hallucination rates during replacement diffs, and slow down token generation.
 
@@ -24,7 +24,7 @@ All code projects generated or modified during large implementations must be str
 - Write concise docstrings or type signatures detailing input, output, and potential error states for every public function.
 
 ### D. Bite-Sized Pure Functions & Low Coupling
-- Keep functions concise (ideally under 40–50 lines).
+- Keep functions concise (ideally under 40-50 lines).
 - Prefer pure functions with explicit inputs and outputs over hidden global state or mutating side effects.
 - Small pure functions make atomic edits (`replace_file_content`) fast, deterministic, and free of regression.
 
@@ -35,3 +35,13 @@ All code projects generated or modified during large implementations must be str
 ### F. Deterministic Single-Command Verification
 - Every project must provide a fast, deterministic single-command test/lint runner (e.g., `pytest`, `npm test`, `cargo test`).
 - Test suites must produce targeted, informative error messages that enable agents to isolate regressions and self-correct quickly.
+
+## 2. Benchmark-First Optimization Workflow
+
+When asked to optimize, refactor for performance, or improve an existing implementation, work in measured iterations instead of guessing from code alone.
+
+- **Baseline before edits**: Before editing code, write or identify deterministic tests and run a reproducible benchmark to capture baseline metrics (latency, throughput, memory, bundle size, token usage, or the relevant success metric). Record the exact command, environment, and baseline values. Inspect runtime evidence (profilers, logs, measurements), not only static code reading.
+- **One change per iteration**: Make one focused optimization at a time.
+- **Re-run identical checks after every implementation**: After each change, rerun the same tests and the same benchmark. Compare against the baseline. Keep only changes that pass all tests and measurably improve the target metric; revert or discard regressions and neutral changes.
+- **Token-efficient workflow**: Keep the plan short, reuse the same benchmark and test commands, capture compact summaries (metric, before, after, delta), and avoid dumping large logs or rereading unchanged files.
+- **Evidence-based report**: Summarize baseline vs final measurements and test results. Never claim an optimization without before/after evidence.

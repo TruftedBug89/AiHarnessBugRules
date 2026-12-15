@@ -65,7 +65,7 @@ rules:
   - id: SYS-002
     category: downloads
     severity: high
-    title: Ephemeral Tool Hygiene — Remove one-off tools and utilities after use
+    title: "Ephemeral Tool Hygiene: Remove one-off tools and utilities after use"
     description: If an agent downloads, extracts, or installs temporary tools, standalone utilities, or scripts to perform a one-off task, it must completely remove and delete them after finishing. Do not leave leftover programs or utilities on the system.
     trigger_conditions:
       - Finished a task requiring a temporary or single-use utility
@@ -129,3 +129,21 @@ rules:
       - Run a dry-run (--dry-run, -n, --check) or read-only pre-flight inspection first
       - Verify exact targets, arguments, and state match intent before executing the real command
       - "Always dry-run every deletion, including cleanup. Triple-check (1) resolved targets and scope, (2) exact command, flags and wildcards, (3) previewed effects against intent. Show the command and obtain explicit approval. Recheck before execution and stop on any change."
+
+  - id: DEV-002
+    category: development
+    severity: high
+    title: Benchmark-first optimization workflow
+    description: "When asked to optimize, refactor for performance, or improve an existing implementation, work in measured iterations instead of guessing from code alone: capture a reproducible baseline with tests and benchmarks, make one focused change at a time, rerun identical checks after every implementation, keep only proven improvements, and report before/after evidence in a token-efficient workflow."
+    trigger_conditions:
+      - User asks to optimize, refactor for performance, or improve an existing implementation
+      - Changing code to improve latency, throughput, memory, bundle size, or token usage
+      - Running optimization iterations
+    actions:
+      - Before edits, write or identify deterministic tests and run a reproducible benchmark to capture baseline metrics, exact commands, environment, and values
+      - Inspect runtime evidence such as profilers, logs, and measurements, not only static code reading
+      - Make one focused optimization at a time
+      - After every implementation, rerun the same tests and benchmark and compare with the baseline
+      - Keep only changes that pass all tests and measurably improve the target metric; revert or discard regressions and neutral changes
+      - "Keep the workflow token-efficient: short plan, reused commands, compact metric summaries, no large log dumps or repeated reads of unchanged files"
+      - Report baseline vs final measurements and test results; never claim an optimization without before/after evidence

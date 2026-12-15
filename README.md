@@ -78,7 +78,7 @@ When creating new codebases or executing large implementations, all code and rep
 
 - **Strict File Size Ceiling (< 500 lines)**:
   - Source code files must **never exceed 500 lines**.
-  - Target sweet spot: **150–300 lines**.
+  - Target sweet spot: **150-300 lines**.
   - Decompose proactively: when any file approaches 400 lines, split it into cohesive sub-modules.
   - *Why*: Prevents context window saturation, tool viewing truncation, diff hallucination, and high token costs.
 - **Agent-Friendly Directory Structure**:
@@ -91,7 +91,7 @@ When creating new codebases or executing large implementations, all code and rep
 - **Explicit Types & Contracts Upfront**:
   - Define interfaces, types, and schemas in dedicated modules (`types.ts`, `models.py`) so agents can understand public contracts without reading full method implementations.
 - **Bite-Sized Atomic Pure Functions**:
-  - Keep functions concise (under 40–50 lines). Prefer pure functions over implicit global state to ensure atomic, error-free diff replacements.
+  - Keep functions concise (under 40-50 lines). Prefer pure functions over implicit global state to ensure atomic, error-free diff replacements.
 - **Architectural Blueprint (`ARCHITECTURE.md`)**:
   - Multi-file projects must include an architectural overview detailing component responsibilities, data flow, and entry points.
 - **Deterministic Single-Command Verification**:
@@ -105,5 +105,15 @@ Before executing any super important, high-impact, destructive, long-running, or
 - Confirm the dry-run output matches intent and has no unintended side effects before running the real command.
 
 - Always dry-run every deletion, including cleanup. Triple-check (1) resolved targets and scope, (2) exact command, flags and wildcards, (3) previewed effects against intent. Show the command and obtain explicit approval. Recheck before execution and stop on any change.
+
+## 10. Benchmark-First Optimization Workflow (MANDATORY)
+
+When asked to optimize, refactor for performance, or improve an existing implementation, work in measured iterations instead of guessing from code alone.
+
+- **Baseline before edits**: Before editing code, write or identify deterministic tests and run a reproducible benchmark to capture baseline metrics (latency, throughput, memory, bundle size, token usage, or the relevant success metric). Record the exact command, environment, and baseline values. Inspect runtime evidence (profilers, logs, measurements), not only static code reading.
+- **One change per iteration**: Make one focused optimization at a time.
+- **Re-run identical checks after every implementation**: After each change, rerun the same tests and the same benchmark. Compare against the baseline. Keep only changes that pass all tests and measurably improve the target metric; revert or discard regressions and neutral changes.
+- **Token-efficient workflow**: Keep the plan short, reuse the same benchmark and test commands, capture compact summaries (metric, before, after, delta), and avoid dumping large logs or rereading unchanged files.
+- **Evidence-based report**: Summarize baseline vs final measurements and test results. Never claim an optimization without before/after evidence.
 
 Read the live AiHarnessBugRules/AGENTS.md for workstation constraints and tools.
