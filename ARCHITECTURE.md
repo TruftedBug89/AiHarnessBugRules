@@ -1,6 +1,6 @@
 # Local checks
 
-Documents/AGENTS.md points directly to the repository AGENTS.md. The optional preflight tool uses only the Python standard library.
+The optional preflight tool uses only the Python standard library.
 
 ## Local preflight
 
@@ -15,10 +15,10 @@ Each JSON line identifies the input by position starting at 1. Hits contain a li
 
 ## Verification
 
-Run from the root with Python containing pytest, PyYAML and jsonschema. On this workstation use the existing Python 3.12 installation.
+Run from the repository root with Python, pytest, PyYAML, and jsonschema available.
 
 ```powershell
-& "$HOME/AppData/Local/Programs/Python/Python312/python.exe" -B -m pytest -q -p no:cacheprovider
+python -B -m pytest -q -p no:cacheprovider
 ```
 
-Tests validate the four JSON/YAML copies against the schema and each other and exercise redaction. Maintain AGENTS.md first, then mirror rule changes in the domain files, harness summaries and machine-readable copies.
+The tests check the instruction file layout, the JSON/YAML validator for external inputs, and the preflight tool.

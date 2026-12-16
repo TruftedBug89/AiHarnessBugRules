@@ -4,9 +4,7 @@ import json
 # Setup directory structure
 dirs = [
     "src/ai_harness_rules",
-    "tests",
-    "rules",
-    "templates"
+    "tests"
 ]
 for d in dirs:
     os.makedirs(d, exist_ok=True)
@@ -146,57 +144,7 @@ def test_cli(tmp_path):
         main()
 ''')
 
-# 6. tests/test_schemas.py
-with open("tests/test_schemas.py", "w") as f:
-    f.write('''
-import pytest
-import os
-import json
-import yaml
-from ai_harness_rules.validator import RuleValidator
-
-def test_rules_json_conforms_to_schema():
-    validator = RuleValidator("schemas/rules.schema.json")
-    
-    # Create dummy rules.json
-    rules = {
-        "rules": [
-            {
-                "id": "R001",
-                "category": "security",
-                "severity": "critical",
-                "title": "Test",
-                "description": "Test description"
-            }
-        ]
-    }
-    with open("rules/rules.json", "w") as f:
-        json.dump(rules, f)
-        
-    assert validator.validate_file("rules/rules.json") == True
-
-def test_rules_yaml_conforms_to_schema():
-    validator = RuleValidator("schemas/rules.schema.json")
-    
-    # Create dummy rules.yaml
-    rules = {
-        "rules": [
-            {
-                "id": "R001",
-                "category": "security",
-                "severity": "critical",
-                "title": "Test",
-                "description": "Test description"
-            }
-        ]
-    }
-    with open("rules/rules.yaml", "w") as f:
-        yaml.dump(rules, f)
-        
-    assert validator.validate_file("rules/rules.yaml") == True
-''')
-
-# 7. tests/test_exports.py
+# 6. tests/test_exports.py
 with open("tests/test_exports.py", "w") as f:
     f.write('''
 import pytest
@@ -217,7 +165,7 @@ def test_export_claude_md():
     assert "# Claude Rules" in result
 ''')
 
-# 8. conftest.py
+# 7. conftest.py
 with open("tests/conftest.py", "w") as f:
     f.write('''
 import sys
